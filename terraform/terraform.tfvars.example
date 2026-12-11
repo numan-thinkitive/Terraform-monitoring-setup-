@@ -1,0 +1,3 @@
+region            = "us-east-1"
+security_group_id = "sg-xxxx"
+create_instance   = true

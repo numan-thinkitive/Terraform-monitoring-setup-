@@ -1,0 +1,421 @@
+{
+ "uid": "sygnal-ecs",
+ "title": "Sygnal - ECS",
+ "panels": [
+  {
+   "title": "Cluster CPU",
+   "type": "gauge",
+   "datasource": {
+    "type": "cloudwatch",
+    "uid": "cloudwatch"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "cloudwatch",
+      "uid": "cloudwatch"
+     },
+     "queryMode": "Metrics",
+     "metricQueryType": 0,
+     "metricEditorMode": 1,
+     "region": "default",
+     "namespace": "AWS/ECS",
+     "metricName": "CPUUtilization",
+     "dimensions": {},
+     "statistic": "Average",
+     "period": "",
+     "matchExact": true,
+     "label": "",
+     "expression": "AVG(SEARCH('{AWS/ECS,ClusterName,ServiceName} ClusterName=\"$cluster\" MetricName=\"CPUUtilization\"', 'Average', 300))",
+     "id": "e1"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 100,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 70
+       },
+       {
+        "color": "red",
+        "value": 85
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "mean"
+     ],
+     "values": false
+    }
+   },
+   "id": 1
+  },
+  {
+   "title": "Cluster memory",
+   "type": "gauge",
+   "datasource": {
+    "type": "cloudwatch",
+    "uid": "cloudwatch"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "cloudwatch",
+      "uid": "cloudwatch"
+     },
+     "queryMode": "Metrics",
+     "metricQueryType": 0,
+     "metricEditorMode": 1,
+     "region": "default",
+     "namespace": "AWS/ECS",
+     "metricName": "MemoryUtilization",
+     "dimensions": {},
+     "statistic": "Average",
+     "period": "",
+     "matchExact": true,
+     "label": "",
+     "expression": "AVG(SEARCH('{AWS/ECS,ClusterName,ServiceName} ClusterName=\"$cluster\" MetricName=\"MemoryUtilization\"', 'Average', 300))",
+     "id": "e1"
+    }
+   ],
+   "gridPos": {
+    "x": 6,
+    "y": 0,
+    "w": 6,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 100,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 70
+       },
+       {
+        "color": "red",
+        "value": 85
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "mean"
+     ],
+     "values": false
+    }
+   },
+   "id": 2
+  },
+  {
+   "title": "Service CPU",
+   "type": "gauge",
+   "datasource": {
+    "type": "cloudwatch",
+    "uid": "cloudwatch"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "cloudwatch",
+      "uid": "cloudwatch"
+     },
+     "queryMode": "Metrics",
+     "metricQueryType": 0,
+     "metricEditorMode": 0,
+     "region": "default",
+     "namespace": "AWS/ECS",
+     "metricName": "CPUUtilization",
+     "dimensions": {
+      "ClusterName": "$cluster",
+      "ServiceName": "$service"
+     },
+     "statistic": "Average",
+     "period": "",
+     "matchExact": true,
+     "label": ""
+    }
+   ],
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 6,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 100,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 70
+       },
+       {
+        "color": "red",
+        "value": 85
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "id": 3
+  },
+  {
+   "title": "Service memory",
+   "type": "gauge",
+   "datasource": {
+    "type": "cloudwatch",
+    "uid": "cloudwatch"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "cloudwatch",
+      "uid": "cloudwatch"
+     },
+     "queryMode": "Metrics",
+     "metricQueryType": 0,
+     "metricEditorMode": 0,
+     "region": "default",
+     "namespace": "AWS/ECS",
+     "metricName": "MemoryUtilization",
+     "dimensions": {
+      "ClusterName": "$cluster",
+      "ServiceName": "$service"
+     },
+     "statistic": "Average",
+     "period": "",
+     "matchExact": true,
+     "label": ""
+    }
+   ],
+   "gridPos": {
+    "x": 18,
+    "y": 0,
+    "w": 6,
+    "h": 7
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 100,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 70
+       },
+       {
+        "color": "red",
+        "value": 85
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    }
+   },
+   "id": 4
+  },
+  {
+   "title": "Service CPU and memory trend",
+   "type": "timeseries",
+   "datasource": {
+    "type": "cloudwatch",
+    "uid": "cloudwatch"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "cloudwatch",
+      "uid": "cloudwatch"
+     },
+     "queryMode": "Metrics",
+     "metricQueryType": 0,
+     "metricEditorMode": 0,
+     "region": "default",
+     "namespace": "AWS/ECS",
+     "metricName": "CPUUtilization",
+     "dimensions": {
+      "ClusterName": "$cluster",
+      "ServiceName": "$service"
+     },
+     "statistic": "Average",
+     "period": "",
+     "matchExact": true,
+     "label": "CPU"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "cloudwatch",
+      "uid": "cloudwatch"
+     },
+     "queryMode": "Metrics",
+     "metricQueryType": 0,
+     "metricEditorMode": 0,
+     "region": "default",
+     "namespace": "AWS/ECS",
+     "metricName": "MemoryUtilization",
+     "dimensions": {
+      "ClusterName": "$cluster",
+      "ServiceName": "$service"
+     },
+     "statistic": "Average",
+     "period": "",
+     "matchExact": true,
+     "label": "Memory"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 7,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent"
+    },
+    "overrides": []
+   },
+   "id": 5
+  }
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "cluster",
+    "type": "query",
+    "datasource": {
+     "type": "cloudwatch",
+     "uid": "cloudwatch"
+    },
+    "query": {
+     "refId": "cluster",
+     "region": "default",
+     "queryType": "dimensionValues",
+     "namespace": "AWS/ECS",
+     "metricName": "CPUUtilization",
+     "dimensionKey": "ClusterName",
+     "dimensionFilters": {}
+    },
+    "refresh": 2,
+    "multi": false,
+    "includeAll": false,
+    "current": {},
+    "sort": 1
+   },
+   {
+    "name": "service",
+    "type": "query",
+    "datasource": {
+     "type": "cloudwatch",
+     "uid": "cloudwatch"
+    },
+    "query": {
+     "refId": "service",
+     "region": "default",
+     "queryType": "dimensionValues",
+     "namespace": "AWS/ECS",
+     "metricName": "CPUUtilization",
+     "dimensionKey": "ServiceName",
+     "dimensionFilters": {
+      "ClusterName": "$cluster"
+     }
+    },
+    "refresh": 2,
+    "multi": false,
+    "includeAll": false,
+    "current": {},
+    "sort": 1
+   }
+  ]
+ },
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "refresh": "",
+ "schemaVersion": 39
+}

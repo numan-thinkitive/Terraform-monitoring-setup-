@@ -1,0 +1,12 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow", "Resource": "*", "Action": [
+      "cloudwatch:ListMetrics", "cloudwatch:GetMetricData", "cloudwatch:GetMetricStatistics",
+      "cloudwatch:DescribeAlarms", "cloudwatch:GetInsightRuleReport",
+      "logs:DescribeLogGroups", "logs:FilterLogEvents", "logs:GetLogEvents", "logs:GetLogGroupFields",
+      "logs:StartQuery", "logs:StopQuery", "logs:GetQueryResults",
+      "ec2:DescribeInstances", "ec2:DescribeRegions", "ec2:DescribeTags",
+      "tag:GetResources", "ce:GetCostAndUsage" ] }
+  ]
+}
